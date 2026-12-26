@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\title{Kronig--Penney Virtual Laboratory: Mathematical Model}
+\author{Nabin Pandey \\ AI-assisted educational development}
+\date{}
+\begin{document}
+\maketitle
+The model is an infinite one-dimensional periodic crystal with constant particle mass $m$, period $a$, zero-potential well of width $a-b$, and barrier of height $V_0$ and width $b$.
+\section{Schr\"odinger equation and Bloch theorem}
+\begin{align}
+ -\frac{\hbar^2}{2m}\psi''(x)+V(x)\psi(x)&=E\psi(x),&
+ V(x+a)&=V(x),\\
+ \psi_k(x)&=e^{ikx}u_k(x),&u_k(x+a)&=u_k(x).
+\end{align}
+Define $t=x/a$, $q=ka$, $C=\hbar^2/(2ma^2)$, $f=b/a$, $z=(E-V)/C$, and $\mathbf y=(\psi,d\psi/dt)^T$.
+\section{Finite segment transfer matrix}
+For dimensionless segment length $l$,
+\[
+ T(z,l)=
+ \begin{pmatrix}
+ c(z,l)&s(z,l)\\ -zs(z,l)&c(z,l)
+ \end{pmatrix},\quad
+ (c,s)=
+ \begin{cases}
+ (\cos(\sqrt z l),\sin(\sqrt z l)/\sqrt z),&z>0,\\
+ (1,l),&z=0,\\
+ (\cosh(\sqrt{-z}l),\sinh(\sqrt{-z}l)/\sqrt{-z}),&z<0.
+ \end{cases}
+\]
+$\det T=1$. For a cell beginning at the well,
+\begin{align}
+ M(E)&=T((E-V_0)/C,f)T(E/C,1-f),\\
+ F(E)&=\tfrac12\operatorname{tr}M(E)=\cos q,\\
+ |F(E)|&\leq1\quad\text{(allowed real }q\text{)}.
+\end{align}
+For $0<E<V_0$, with $K=\sqrt{2mE}/\hbar$ and $Q=\sqrt{2m(V_0-E)}/\hbar$, this is equivalently
+\[
+ \cos(ka)=\cos(K(a-b))\cosh(Qb)+\frac{Q^2-K^2}{2QK}\sin(K(a-b))\sinh(Qb).
+\]
+The cases $E=0,V_0$ are evaluated by the continuous matrix limits.
+\section{Band-edge solver}
+The half-cell from the centre of a well to the centre of a barrier is symmetric under endpoint reflection. Set
+\[
+ H(E)=T((E-V_0)/C,f/2)T(E/C,(1-f)/2).
+\]
+Solve the four separated problems $H_{21}=0$ (NN), $H_{12}=0$ (DD), $H_{11}=0$ (ND), $H_{22}=0$ (DN), where N denotes derivative zero and D denotes wavefunction zero. Equal endpoint reflection parity gives periodic edges $q=0$ (NN, DD); opposite parity gives antiperiodic edges $q=\pi$ (ND, DN). Sort all edges with multiplicity and pair successive low and high values into bands. Solve $F(E)=\cos q$ between each pair. This avoids reliance on a simple sampled allowed-energy mask, which may miss narrow bands.
+\section{Bloch states and derived quantities}
+\begin{align}
+ M(E)\mathbf y(0)&=e^{iq}\mathbf y(0),&
+ \int_0^a|\psi(x)|^2dx&=1,\\
+ v_g&=\frac{1}{\hbar}\frac{dE}{dk},&
+ \frac{m^*}{m_e}&=\frac{2(\hbar^2/2m_e)}{d^2E/dk^2}.
+\end{align}
+Normalization is per cell, not over the infinite crystal. Derivatives are estimated by centered finite differences in dimensionless $q$, with step 0.004, and converted using $d/dk=a\,d/dq$. Curvature mass may be negative at a band maximum and undefined at a folded degeneracy or vanishing curvature.
+\section{Free-electron and nearly-free-electron limits}
+\[
+ E_j(k)=\frac{\hbar^2}{2m}\left(k+\frac{2\pi j}{a}\right)^2,
+ \qquad E_{g,1}\simeq 2|V_{G_1}|=\frac{2V_0|\sin(\pi f)|}{\pi}.
+\]
+The weak-potential formula follows from first-order degenerate perturbation theory. It is not exact at strong potentials.
+\section{Density of states and filling}
+The density-of-states histogram samples uniform $q$ in $[0,\pi]$ using time-reversal symmetry; each sample contributes $2/N_q$ states per cell including spin. Hence each full band integrates to two states per cell. The thermal chemical potential solves
+\[
+ n_e = \frac{2}{N_q}\sum_{n,j}\frac{1}{1+\exp((E_n(q_j)-\mu)/(k_B T))}.
+\]
+At zero temperature a fully filled isolated band uses the gap midpoint convention; a partially filled band uses the energy at its appropriate occupied wavevector. This is a truncated independent-particle model, not a transport prediction or a material-specific electronic structure calculation.
+\end{document}

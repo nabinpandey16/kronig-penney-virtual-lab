@@ -39,7 +39,7 @@ The finite Fourier basis converges toward the transfer-matrix results. This is i
 
 - JavaScript syntax checks passed.
 - Static DOM audit: all 72 declared IDs unique; all literal DOM references in the code resolved.
-- Live desktop browser verification pending. Mobile responsiveness is designed in CSS but has not been device-tested.
+- Live GitHub Pages deployment confirmed successful. Desktop Chrome smoke checks: default first gap 2.2159 eV, first width 0.6659 eV and chemical potential 2.7936 eV; free preset gap 0.0000 eV and touching-band feedback; strong preset gap 7.0904 eV and width 0.1055 eV. Strong preset first-band zone-edge state showed unit norm, Bloch residual 9.63×10⁻¹⁶, zero velocity and curvature mass −5.5317 m_e. The phase animation control started and stopped (one browser input timed out while the animation did start). Thermal filling at 300 K updated. Default sweep returned gap 4.6941 eV and width 0.1861 eV at 15 eV. Notebook recording and quiz feedback worked. Seven CSV/Markdown export controls each produced a completed download event. Eleven MathML equations present on the theory page. No application-console errors in the inspected logs; desktop layout visually checked. Mobile responsiveness is designed in CSS but has not been device-tested.
 - Native MathML and standalone LaTeX source supplied. The standalone TeX compilation environment lacks its pdflatex format, so compilation not verified.
 
 ## Caveats

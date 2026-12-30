@@ -50,4 +50,4 @@ No real lattice or material-specific electronic structure is fitted. The model o
 
 ## Attribution
 
-Nabin Pandey — virtual physics laboratory series and educational project. AI-assisted development with ChatGPT using the Nabin Physics Tutor and Scientific Analysis workflows. Research sources are cited, numerical models and validation code are provided for independent review. No claim of experimental validation or individual material prediction is made.
+Part of my virtual physics laboratory collection. I used ChatGPT to help with the implementation and documentation. Research sources are cited, numerical models and validation code are provided for independent review. No claim of experimental validation or individual material prediction is made.

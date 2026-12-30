@@ -50,4 +50,4 @@ No real lattice or material-specific electronic structure is fitted. The model o
 
 ## Attribution
 
-Part of my virtual physics laboratory collection. I used ChatGPT to help with the implementation and documentation. Research sources are cited, numerical models and validation code are provided for independent review. No claim of experimental validation or individual material prediction is made.
+Part of my virtual physics laboratory collection. I used ChatGPT to help with the implementation and documentation. Research sources are cited, numerical models and validation code are provided for independent review. The model is idealized and has not been validated against experimental material data.
